@@ -10,7 +10,7 @@ import { cwgLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Depreciation Reports for BC Strata Corporations",
   description:
-    "Depreciation reports and reserve fund studies for BC strata corporations, prepared with your council using RFA Pro. Full service or do-it-yourself. Based in Kelowna, serving all of BC.",
+    "Depreciation reports and reserve fund studies for BC strata corporations, prepared with your council using professional reserve fund analysis software. Full service or do-it-yourself. Based in Kelowna, serving all of BC.",
   alternates: { canonical: "/depreciation-reports" },
 };
 
@@ -26,7 +26,7 @@ const included = [
 const steps = [
   { title: "Quote and scope", body: "Tell us about the strata: number of lots, building type, age and any recent reports. We confirm the scope and fee." },
   { title: "Site visit and records", body: "We inspect the common property and review the plans, financials and maintenance history." },
-  { title: "Analysis in RFA Pro", body: "Components, costs and remaining lives go into RFA Pro, and we model several funding plans." },
+  { title: "Analysis", body: "Components, costs and remaining lives go into our reserve fund analysis software, and we model several funding plans." },
   { title: "Draft review with council", body: "We walk your council through the draft. Council chooses the plan to present to owners as Proposed Funding Plan A." },
   { title: "Final report and AGM", body: "You receive the final report, and Brian can present it and answer owners' questions at the AGM." },
 ];
@@ -94,15 +94,14 @@ export default function DepreciationReportsPage() {
           <div className="rounded-xl p-6 ring-1 ring-slate-200">
             <h3 className="text-xl font-semibold text-navy-900">A stable funding plan</h3>
             <p className="mt-3 leading-7 text-slate-700">
-              RFA Pro, the reserve fund analysis software endorsed by the International Capital Budgeting
-              Institute, lets us test funding models side by side. The goal is the fairest, least burdensome
+              Professional reserve fund analysis software lets us test funding models side by side. The goal is the fairest, least burdensome
               plan for current and future owners, with contributions that keep pace with inflation.
             </p>
           </div>
           <div id="diy" className="scroll-mt-24 rounded-xl p-6 ring-1 ring-slate-200">
             <h3 className="text-xl font-semibold text-navy-900">Full service or do it yourself</h3>
             <p className="mt-3 leading-7 text-slate-700">
-              Choose a full-service report, or licence RFA Pro and prepare your own depreciation report or
+              Choose a full-service report, or licence professional reserve fund analysis software through us and prepare your own depreciation report or
               reserve fund plan, with as much or as little help from us as you want. Ask about the DIY program
               when you request a quote.
             </p>

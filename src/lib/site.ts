@@ -54,9 +54,10 @@ export const founder = {
   current: [
     "President, DreamHomeGroup.ca – Real Property Solutions",
     "President, Associated Reserve Planners of Canada Inc., 2013 to present",
-    "Exclusive reseller of RFA Pro reserve fund analysis software, 2012 to present",
+    "Reseller of reserve fund analysis software, 2012 to present",
     "Standards Committee member, International Capital Budgeting Institute, 2015 to present",
     "Board member, International Capital Budgeting Institute",
+    "Director of IT, West Kelowna Yacht Club: elected November 30, 2026, for a two-year term",
   ],
   past: [
     "Instructor, DRP program, Canadian National Association of Real Estate Appraisers, 2012 to 2015",

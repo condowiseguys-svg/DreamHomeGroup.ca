@@ -61,7 +61,7 @@ export default function Home() {
               <li><span className="font-semibold text-navy-900">Appraiser since 1986</span>, starting at CMHC</li>
               <li><span className="font-semibold text-navy-900">Reserve planner since 2012</span>, DRP and CRP designations</li>
               <li><span className="font-semibold text-navy-900">ICBI Standards Committee</span> member, helping set reserve study standards</li>
-              <li><span className="font-semibold text-navy-900">RFA Pro</span> reserve fund analysis software, exclusive reseller</li>
+              <li><span className="font-semibold text-navy-900">ICBI Board member</span>, International Capital Budgeting Institute</li>
             </ul>
             <Link href="/about" className="mt-5 inline-block text-sm font-semibold text-brand-600 hover:text-brand-500">
               About Brian →
@@ -91,7 +91,7 @@ export default function Home() {
             <Link href="/depreciation-reports#diy" className="rounded-xl p-6 ring-1 ring-slate-200 hover:ring-brand-300">
               <h3 className="font-semibold text-navy-900">Prefer to do it yourself?</h3>
               <p className="mt-2 leading-7 text-slate-700">
-                Licence RFA Pro and prepare your own depreciation report or reserve fund plan, with as much or
+                Licence professional reserve fund analysis software through us and prepare your own depreciation report or reserve fund plan, with as much or
                 as little help from us as you want.
               </p>
             </Link>

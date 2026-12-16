@@ -18,7 +18,7 @@ export function SiteFooter() {
           <Link href="/depreciation-reports" className="block hover:text-white">Depreciation reports</Link>
           <Link href="/appraisals#replacement-cost" className="block hover:text-white">Replacement cost appraisals</Link>
           <Link href="/appraisals#market-value" className="block hover:text-white">Market value appraisals</Link>
-          <Link href="/depreciation-reports#diy" className="block hover:text-white">RFA Pro software (DIY)</Link>
+          <Link href="/depreciation-reports#diy" className="block hover:text-white">Do-it-yourself reserve planning</Link>
           <Link href="/electrical-planning" className="block hover:text-white">Electrical planning reports</Link>
         </div>
         <div className="text-sm leading-7">
