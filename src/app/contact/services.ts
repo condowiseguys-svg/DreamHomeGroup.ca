@@ -6,4 +6,4 @@ export const SERVICES = [
   "Something else",
 ] as const;
 
-export type QuoteState = { ok?: boolean; error?: string };
+export type QuoteState = { ok?: boolean; error?: string; ref?: string };

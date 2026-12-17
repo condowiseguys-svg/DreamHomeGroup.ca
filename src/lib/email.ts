@@ -27,8 +27,7 @@ export async function sendEmail(msg: { to: string; replyTo?: string; subject: st
       html: msg.html,
     }),
   });
-  if (!res.ok) {
-    const body = (await res.json().catch(() => ({}))) as { message?: string };
-    throw new Error(`Email failed: ${body.message ?? res.status}`);
-  }
+  const body = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
+  if (!res.ok) throw new Error(`Email failed: ${body.message ?? res.status}`);
+  return body.id ?? "";
 }

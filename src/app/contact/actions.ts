@@ -25,12 +25,12 @@ export async function requestQuote(_prev: QuoteState, form: FormData): Promise<Q
   // Each block is logged (Vercel → Logs) so a real request caught by mistake can be found.
   if (String(form.get("hp_field") ?? "").trim()) {
     console.warn("quote form: blocked as spam (hidden field filled)");
-    return { ok: true };
+    return { error: `We couldn't send that. Please wait a moment and try again, or email ${site.email}.` };
   }
   const started = Number(form.get("started") ?? 0);
   if (started && Date.now() - started < 2000) {
     console.warn("quote form: blocked as spam (sent within 2 seconds)");
-    return { ok: true };
+    return { error: `We couldn't send that. Please wait a moment and try again, or email ${site.email}.` };
   }
 
   const values = Object.fromEntries(
@@ -46,8 +46,9 @@ export async function requestQuote(_prev: QuoteState, form: FormData): Promise<Q
   }
 
   const rows = FIELDS.filter(([key]) => values[key]);
+  let ref = "";
   try {
-    await sendEmail({
+    ref = await sendEmail({
       to: process.env.QUOTE_TO?.trim() || site.email,
       replyTo: values.email,
       subject: `Quote request: ${values.service}${values.property ? `, ${values.property}` : ""}`,
@@ -66,6 +67,6 @@ export async function requestQuote(_prev: QuoteState, form: FormData): Promise<Q
     console.error("quote form: email failed", e);
     return { error: `Sorry, your request didn't go through. Please email ${site.email} or call ${site.phone}.` };
   }
-  console.log("quote form: emailed", values.service);
-  return { ok: true };
+  console.log("quote form: emailed", values.service, ref);
+  return { ok: true, ref: ref.slice(0, 8) };
 }

@@ -18,6 +18,7 @@ export function QuoteForm() {
       <div className="rounded-xl bg-green-50 p-6 ring-1 ring-green-200">
         <h2 className="text-xl font-semibold text-navy-900">Thanks, your request is on its way.</h2>
         <p className="mt-2 leading-7 text-slate-700">Brian will get back to you by email or phone.</p>
+        {state.ref && <p className="mt-3 text-xs text-slate-500">Reference: {state.ref}</p>}
       </div>
     );
   }
