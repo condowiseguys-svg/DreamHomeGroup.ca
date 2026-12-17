@@ -22,15 +22,11 @@ const escape = (s: string) =>
 
 export async function requestQuote(_prev: QuoteState, form: FormData): Promise<QuoteState> {
   // Spam traps: a hidden field people never fill in, and forms submitted impossibly fast.
-  // Each block is logged (Vercel → Logs) so a real request caught by mistake can be found.
+  // Spam trap: a hidden field people never see. (A timing check was removed: it compared the
+  // visitor's clock with the server's and blocked real people whose computer clock runs ahead.)
   if (String(form.get("hp_field") ?? "").trim()) {
     console.warn("quote form: blocked as spam (hidden field filled)");
-    return { error: `We couldn't send that. Please wait a moment and try again, or email ${site.email}.` };
-  }
-  const started = Number(form.get("started") ?? 0);
-  if (started && Date.now() - started < 2000) {
-    console.warn("quote form: blocked as spam (sent within 2 seconds)");
-    return { error: `We couldn't send that. Please wait a moment and try again, or email ${site.email}.` };
+    return { error: `We couldn't send that (code H). Please email ${site.email} or call ${site.phone}.` };
   }
 
   const values = Object.fromEntries(

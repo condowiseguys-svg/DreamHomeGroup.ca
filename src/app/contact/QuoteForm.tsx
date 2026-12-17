@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState } from "react";
 import { requestQuote } from "./actions";
 import { SERVICES, type QuoteState } from "./services";
 
@@ -9,9 +9,6 @@ const input =
 
 export function QuoteForm() {
   const [state, action, pending] = useActionState<QuoteState, FormData>(requestQuote, {});
-  // Set after the page loads in the browser (not at build time), for the 2-second spam check.
-  const [started, setStarted] = useState(0);
-  useEffect(() => setStarted(Date.now()), []);
 
   if (state.ok) {
     return (
@@ -24,8 +21,15 @@ export function QuoteForm() {
   }
 
   return (
-    <form action={action} className="space-y-5">
-      <input type="hidden" name="started" value={started} />
+    <form
+      // Submitted by hand (not the form's action prop) so the visitor's typing is kept if an error shows.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+      className="space-y-5"
+    >
       {/* Spam trap: invisible to people; named so browsers don't autofill it. */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <input name="hp_field" tabIndex={-1} autoComplete="new-password" defaultValue="" />
